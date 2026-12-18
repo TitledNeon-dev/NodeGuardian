@@ -1,0 +1,15 @@
+services:
+  assistant:
+    build: .
+    container_name: ai-assistant
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - WEB_HOST=0.0.0.0
+      - WEB_PORT=8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./scripts_whitelist:/app/scripts_whitelist:ro

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="base-path" content="__BASE__">
+  <title>Дашборд · NodeGuardian</title>
+  <link rel="icon" type="image/svg+xml" href="__BASE__/static/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="__BASE__/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="__BASE__/" class="brand-link">
+        <div class="brand-orb"><span>NG</span></div>
+        <span class="brand-title brand-name">NodeGuardian</span>
+      </a>
+      <nav class="nav-pills">
+        <a href="__BASE__/" class="nav-pill">Чат</a>
+        <a href="__BASE__/dashboard" class="nav-pill active">Дашборд</a>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="model-picker">
+        <span class="mono" style="font-size:.72rem; color:var(--cyan);">MDL</span>
+        <select id="model-select" aria-label="Модель ИИ">
+          <option>загрузка…</option>
+        </select>
+        <button class="icon-btn" id="model-refresh" title="Обновить список моделей с API">↻</button>
+      </div>
+      <span class="clock-pill" data-clock>00:00:00</span>
+      <span class="onair"><i></i>telemetry</span>
+      <button class="btn btn-ghost" id="logout-btn">Выйти</button>
+    </div>
+  </header>
+
+  <main class="dash-container">
+    <!-- KPI карточки -->
+    <section class="kpi-grid">
+      <article class="glass-card kpi-card">
+        <div class="kpi-label"><span>Процессор</span><span class="mono" style="color:var(--pink);">CPU</span></div>
+        <div class="kpi-value" id="kpi-cpu">—%</div>
+        <div class="bar-track"><div class="bar-fill bar-cpu" id="kpi-cpu-bar"></div></div>
+        <div class="kpi-sub" id="kpi-uptime">Uptime: —</div>
+      </article>
+
+      <article class="glass-card kpi-card">
+        <div class="kpi-label"><span>Память</span><span class="mono" style="color:var(--cyan);">RAM</span></div>
+        <div class="kpi-value" id="kpi-ram">—%</div>
+        <div class="bar-track"><div class="bar-fill bar-ram" id="kpi-ram-bar"></div></div>
+        <div class="kpi-sub" id="kpi-ram-sub">— / — ГБ</div>
+      </article>
+
+      <article class="glass-card kpi-card">
+        <div class="kpi-label"><span>Диск</span><span class="mono" style="color:var(--green);">DISK</span></div>
+        <div class="kpi-value" id="kpi-disk">—%</div>
+        <div class="bar-track"><div class="bar-fill bar-disk" id="kpi-disk-bar"></div></div>
+        <div class="kpi-sub" id="kpi-disk-sub">Свободно — ГБ</div>
+      </article>
+
+      <article class="glass-card kpi-card">
+        <div class="kpi-label"><span>Удалённые ПК</span><span class="mono" style="color:var(--violet2);">AGENTS</span></div>
+        <div class="kpi-value" id="kpi-agents">0 / 0</div>
+        <div class="kpi-sub" id="kpi-alerts-sub">Активных алертов: 0</div>
+        <div class="kpi-sub" id="kpi-tasks-sub">Активных задач: 0</div>
+      </article>
+    </section>
+
+    <!-- График + Удалённые агенты -->
+    <section class="dash-grid-2">
+      <article class="glass-card neon-spin panel">
+        <div class="tvbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="panel-head">
+          <h2 class="panel-title">📈 Нагрузка: <span id="chart-source-label" style="color:var(--cyan);">Локальный сервер</span></h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="chart-source" class="input-field" style="width:auto; padding:6px 10px; font-size:.8rem;">
+              <option value="local">Локальный сервер (live)</option>
+            </select>
+            <button class="btn btn-ghost" id="refresh-dash">↻ Обновить</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="metrics-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="glass-card panel">
+        <div class="panel-head">
+          <h2 class="panel-title">🖥 Удалённые компьютеры</h2>
+          <button class="btn btn-primary" id="open-agent-modal" style="padding:7px 12px; font-size:.82rem;">+ Агент</button>
+        </div>
+        <div class="agents-list" id="agents-list">
+          <div class="mono" style="font-size:.82rem; color:var(--dim);">Загрузка…</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Процессы + Задачи + Алерты -->
+    <section class="dash-grid-3">
+      <article class="glass-card panel">
+        <div class="panel-head">
+          <h2 class="panel-title">🔥 Топ процессов</h2>
+          <span class="mono" style="font-size:.72rem; color:var(--dim);">RAM / CPU</span>
+        </div>
+        <table class="proc-table">
+          <thead>
+            <tr><th>Процесс</th><th>PID</th><th>RAM</th><th>CPU</th></tr>
+          </thead>
+          <tbody id="procs-body">
+            <tr><td colspan="4" style="color:var(--dim);">Загрузка…</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="glass-card panel">
+        <div class="panel-head">
+          <h2 class="panel-title">📋 Активные задачи</h2>
+          <button class="btn btn-ghost" id="run-report-btn" style="padding:5px 10px; font-size:.76rem;">📊 Сводка</button>
+        </div>
+        <div class="feed-list" id="tasks-feed">
+          <div class="mono" style="font-size:.82rem; color:var(--dim);">Загрузка…</div>
+        </div>
+        <div>
+          <div class="side-section-title" style="margin-top:6px;">Белый список скриптов</div>
+          <div class="script-pills" id="scripts-list"></div>
+        </div>
+      </article>
+
+      <article class="glass-card panel">
+        <div class="panel-head">
+          <h2 class="panel-title">🚨 Предупреждения (24ч)</h2>
+          <span class="mono" style="font-size:.72rem; color:var(--dim);">Alerts</span>
+        </div>
+        <div class="feed-list" id="alerts-feed">
+          <div class="mono" style="font-size:.82rem; color:var(--dim);">Загрузка…</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Модалка добавления удалённого агента -->
+  <div class="modal-backdrop" id="agent-modal">
+    <div class="glass-card neon-spin modal-box">
+      <div class="tvbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 class="panel-title">🖥 Регистрация удалённого агента</h2>
+      <p style="font-size:.88rem; color:var(--muted);">
+        Укажите имя компьютера (например, <code>home-pc</code>). Сервер выдаст секретный токен один раз.
+      </p>
+      <input id="agent-name-input" class="input-field" placeholder="home-pc">
+      <div id="agent-token-result" style="display:none;"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-ghost" id="close-agent-modal">Закрыть</button>
+        <button class="btn btn-primary" id="create-agent-btn">Создать токен</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="scanlines"></div>
+
+  <script src="__BASE__/static/bg.js"></script>
+  <script src="__BASE__/static/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Секреты и локальные данные (раздел 9 плана: ключи и база не коммитятся)
+.env
+agent/*.env
+agent/start_home_agent*
+data/*.db
+data/backups/
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env.local
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

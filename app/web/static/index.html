@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="base-path" content="__BASE__">
+  <title>Чат · NodeGuardian</title>
+  <link rel="icon" type="image/svg+xml" href="__BASE__/static/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="__BASE__/static/style.css">
+</head>
+<body>
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-ghost mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Меню">☰</button>
+        <a href="__BASE__/" class="brand-link">
+          <div class="brand-orb"><span>NG</span></div>
+          <span class="brand-title brand-name">NodeGuardian</span>
+        </a>
+        <nav class="nav-pills">
+          <a href="__BASE__/" class="nav-pill active">Чат</a>
+          <a href="__BASE__/dashboard" class="nav-pill">Дашборд</a>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="model-picker" title="Выбор модели ИИ с API-ключа">
+          <span class="mono" style="font-size:.72rem; color:var(--cyan);">MDL</span>
+          <select id="model-select" aria-label="Модель ИИ">
+            <option>загрузка…</option>
+          </select>
+          <button class="icon-btn" id="model-refresh" title="Обновить список моделей с API">↻</button>
+        </div>
+
+        <span class="clock-pill" data-clock>00:00:00</span>
+        <span class="onair"><i></i>live</span>
+        <button class="btn btn-ghost" id="logout-btn">Выйти</button>
+      </div>
+    </header>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <main class="chat-layout">
+      <aside class="glass-card sidebar" id="sidebar">
+        <div>
+          <div class="side-section-title">Локальный сервер</div>
+          <div class="mini-meter">
+            <div class="mini-meter-head"><span>CPU</span><span id="m-cpu">—%</span></div>
+            <div class="bar-track"><div class="bar-fill bar-cpu" id="b-cpu"></div></div>
+          </div>
+          <div class="mini-meter">
+            <div class="mini-meter-head"><span>RAM</span><span id="m-ram">—%</span></div>
+            <div class="bar-track"><div class="bar-fill bar-ram" id="b-ram"></div></div>
+          </div>
+          <div class="mini-meter">
+            <div class="mini-meter-head"><span>Диск</span><span id="m-disk">—%</span></div>
+            <div class="bar-track"><div class="bar-fill bar-disk" id="b-disk"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="side-section-title">Быстрые запросы</div>
+          <div class="prompt-chips">
+            <button class="chip" data-prompt="Как там мой сервер?">⚡ Как там мой сервер?</button>
+            <button class="chip" data-prompt="Какие программы сильнее всего грузят процессор?">🔥 Топ процессов CPU</button>
+            <button class="chip" data-prompt="Покажи список удалённых компьютеров">🖥 Удалённые компьютеры</button>
+            <button class="chip" data-prompt="Какие у меня активные задачи и напоминания?">📋 Активные задачи</button>
+            <button class="chip" data-prompt="Были ли предупреждения за последние 24 часа?">🚨 История алертов</button>
+            <button class="chip" data-prompt="Запусти скрипт services_check.py">🩺 Проверка служб</button>
+            <button class="chip" data-prompt="Запусти скрипт cleanup_temp.py">🧹 Очистка временных файлов</button>
+          </div>
+        </div>
+
+        <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn btn-ghost" id="new-dialog-btn" style="width: 100%;">🔄 Новый диалог</button>
+          <div class="mono" style="font-size:.7rem; color:var(--dim); text-align:center;">
+            История общая с Telegram
+          </div>
+        </div>
+      </aside>
+
+      <section class="glass-card neon-spin chat-panel">
+        <div class="tvbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-empty" id="chat-empty">
+            <h2 class="brand-title">Готов к работе</h2>
+            <p>
+              Спроси о загрузке сервера, процессах, доступности сайтов или попроси
+              поставить напоминание — все цифры берутся из реальных инструментов.
+            </p>
+          </div>
+        </div>
+
+        <div class="pending-bar" id="pending-bar"></div>
+
+        <form class="composer" id="chat-form">
+          <textarea
+            id="chat-input"
+            rows="1"
+            placeholder="Напиши сообщение… (Enter — отправить, Shift+Enter — новая строка)"
+          ></textarea>
+          <button class="btn btn-primary" type="submit" id="send-btn">Отправить ↵</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="scanlines"></div>
+
+  <script src="__BASE__/static/bg.js"></script>
+  <script src="__BASE__/static/chat.js"></script>
+</body>
+</html>

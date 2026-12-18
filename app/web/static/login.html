@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="base-path" content="__BASE__">
+  <title>Вход · NodeGuardian</title>
+  <link rel="icon" type="image/svg+xml" href="__BASE__/static/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="__BASE__/static/style.css">
+</head>
+<body>
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <div class="osd osd-tl">CH 01 · AUTH</div>
+  <div class="osd osd-tr"><b>●</b> SECURE</div>
+  <div class="osd osd-bl" data-clock>00:00:00</div>
+  <div class="osd osd-br">NODEGUARDIAN OS</div>
+
+  <main class="login-stage">
+    <section class="glass-card neon-spin login-card" id="login-card">
+      <div class="tvbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="login-logo">
+        <div class="login-logo-inner">✦</div>
+      </div>
+
+      <h1 class="brand-title glitch login-title" data-text="NodeGuardian">NodeGuardian</h1>
+      <p class="login-sub">
+        Отправь <code>/login</code> боту в Telegram и введи одноразовый 6-значный код
+      </p>
+
+      <form id="login-form" autocomplete="off">
+        <div class="otp-row" id="otp-row">
+          <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 1" autofocus>
+          <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 2">
+          <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 3">
+          <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 4">
+          <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 5">
+          <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 6">
+        </div>
+
+        <div class="login-error" id="login-error"></div>
+
+        <button class="btn btn-primary" type="submit" id="login-btn" style="width: 100%; padding: 13px;">
+          Войти в панель →
+        </button>
+      </form>
+
+      <div class="login-foot">
+        <span class="onair"><i></i>online</span>
+        <span>TTL 5 MIN · ONE-TIME</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="vignette"></div>
+  <div class="scanlines"></div>
+
+  <script src="__BASE__/static/bg.js"></script>
+  <script src="__BASE__/static/login.js"></script>
+</body>
+</html>
